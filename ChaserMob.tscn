@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dgvyffrtrenij"]
+
+[ext_resource type="PackedScene" uid="uid://cbmj31y7u7nog" path="res://Mob.tscn" id="1_ttgip"]
+
+[node name="Mob" instance=ExtResource("1_ttgip")]

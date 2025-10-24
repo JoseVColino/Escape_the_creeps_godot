@@ -1,0 +1,173 @@
+[gd_scene load_steps=9 format=3 uid="uid://cny0jqpwdlhey"]
+
+[ext_resource type="Script" uid="uid://c70t0c7wic5hw" path="res://hud.gd" id="1_64ctp"]
+[ext_resource type="FontFile" uid="uid://bsckpogjcnyd2" path="res://fonts/Xolonium-Regular.ttf" id="2_8sq4i"]
+[ext_resource type="Script" uid="uid://bcva3jnlfrbdy" path="res://name_leaderboard.gd" id="3_6quqj"]
+[ext_resource type="Texture2D" uid="uid://c2c1g7uklyt78" path="res://art/UI_touchscreen_focus_mode_V3.png" id="3_u6ohr"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_n10im"]
+action = &"start_game"
+
+[sub_resource type="Shortcut" id="Shortcut_8sq4i"]
+events = [SubResource("InputEventAction_n10im")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_n10im"]
+keycode = 4194306
+
+[sub_resource type="Shortcut" id="Shortcut_u6ohr"]
+events = [SubResource("InputEventKey_n10im")]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_64ctp")
+
+[node name="ScoreLabel" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.5
+offset_right = 22.5
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -152.0
+offset_right = 248.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 64
+text = "Escape The Creeps!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HighScoreLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 224.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 48
+text = "High Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -168.0
+offset_right = 104.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 64
+shortcut = SubResource("Shortcut_8sq4i")
+text = "Start"
+
+[node name="LeaderboardButton" type="Button" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -136.0
+offset_top = -72.0
+offset_right = 139.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 40
+shortcut = SubResource("Shortcut_u6ohr")
+text = "Leaderboard"
+
+[node name="MessageTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="BackLeaderboardButton" type="Button" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -256.0
+offset_right = 128.0
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 64
+shortcut = SubResource("Shortcut_8sq4i")
+text = "Back"
+
+[node name="LeaderboardContainer" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -156.0
+offset_top = -288.0
+offset_right = 144.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="NameLeaderboard" type="LineEdit" parent="."]
+offset_left = 84.0
+offset_top = 488.0
+offset_right = 397.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 36
+placeholder_text = "username"
+max_length = 20
+emoji_menu_enabled = false
+clear_button_enabled = true
+script = ExtResource("3_6quqj")
+
+[node name="FocusModeTSButton" type="TouchScreenButton" parent="."]
+top_level = true
+position = Vector2(46, 555)
+scale = Vector2(0.74, 0.74)
+texture_normal = ExtResource("3_u6ohr")
+action = "focus_mode"
+visibility_mode = 1
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]
+[connection signal="pressed" from="BackLeaderboardButton" to="." method="_on_back_leaderboard_button_pressed"]
+[connection signal="pressed" from="FocusModeTSButton" to="." method="_on_focus_mode_ts_button_pressed"]
+[connection signal="released" from="FocusModeTSButton" to="." method="_on_focus_mode_ts_button_released"]
